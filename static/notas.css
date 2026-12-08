@@ -1,0 +1,10 @@
+figure { container-type: inline-size; }
+.slide-note {
+  min-height: 0; margin: 0; padding: .65cqw 1.45cqw .65cqw 1.45cqw;
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: .3cqw;
+  text-align: left; color: #18394f; font: 1.57cqw/1.24 Arial, sans-serif;
+  background: #eef4fb; border: 1px solid #b6c9dc; border-radius: .9cqw;
+}
+.slide-note strong { font-size: 1.67cqw; line-height: 1.16; }
+.slide-note.inline { flex-direction: row; align-items: center; justify-content: flex-start; gap: 1.6cqw; }
+.slide-note.paragraph { background: white; border-color: transparent; padding-left: 1cqw; }

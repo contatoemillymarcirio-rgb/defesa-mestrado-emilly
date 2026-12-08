@@ -1,0 +1,15 @@
+:root { view-transition-name: none; }
+figure { view-transition-name: slide-deck; }
+::view-transition { pointer-events: none; }
+::view-transition-group(slide-deck) { animation: none; overflow: hidden; }
+::view-transition-image-pair(slide-deck) { isolation: isolate; }
+::view-transition-old(slide-deck), ::view-transition-new(slide-deck) { mix-blend-mode: normal; }
+::view-transition-old(slide-deck) { animation: none; }
+::view-transition-new(slide-deck) { animation: dissolve .30s ease-out both; }
+:root[data-motion="chapter"]::view-transition-new(slide-deck) { animation: chapter-in .43s cubic-bezier(.22,.75,.25,1) both; }
+:root[data-motion="next"]::view-transition-new(slide-deck) { animation: reveal-next .34s cubic-bezier(.35,0,.25,1) both; }
+:root[data-motion="previous"]::view-transition-new(slide-deck) { animation: reveal-previous .34s cubic-bezier(.35,0,.25,1) both; }
+@keyframes dissolve { from { opacity: 0; } }
+@keyframes chapter-in { from { opacity: 0; transform: translateY(var(--chapter-shift)) scale(.993); } }
+@keyframes reveal-next { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes reveal-previous { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
